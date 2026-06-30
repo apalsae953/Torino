@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Torino Tools — Word a PDF y más, gratis, sin límites y 100% privado</title>
+<meta name="description" content="Convierte Word a PDF, comprime imágenes, une PDFs y extrae audio de vídeos directamente en tu navegador. Sin subidas a servidores, sin límites diarios, sin marcas de agua." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a class="logo" href="index.html"><span class="dot"></span> Torino Tools</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Word a PDF</a>
+      <a href="imagenes.html">Imágenes</a>
+      <a href="pdf.html">PDF</a>
+      <a href="audio.html">Audio de vídeo</a>
+    </div>
+    <button class="nav-toggle" aria-label="Abrir menú">☰</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero container">
+    <div class="badge"><span class="pulse"></span> 100% en tu navegador · sin subir nada a internet</div>
+    <h1>Word a <span>PDF</span> al instante.<br />Gratis. Sin límites. Privado.</h1>
+    <p>Arrastra tu .docx y descarga el PDF en segundos. Todo el proceso ocurre en tu propio ordenador: tus documentos nunca salen de tu navegador.</p>
+    <div class="trust-row">
+      <span>🔒 Sin subidas a servidores</span>
+      <span>♾️ Sin límite de archivos</span>
+      <span>🚫 Sin marcas de agua</span>
+      <span>⚡ Sin registro</span>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="tool-panel">
+      <div class="dropzone" id="dropzone">
+        <div class="icon">📄</div>
+        <div class="main-text">Arrastra tu archivo Word aquí</div>
+        <div class="sub-text">o haz clic para seleccionarlo · admite .docx</div>
+      </div>
+      <input type="file" id="file-input" accept=".docx" hidden />
+
+      <ul class="file-list" id="file-list"></ul>
+
+      <div class="progress-bar" id="progress-bar"><div class="fill" id="progress-fill"></div></div>
+      <div class="status-text" id="status-text"></div>
+
+      <div class="btn-row" id="action-row" style="display:none;">
+        <button class="btn btn-primary" id="convert-btn">Convertir a PDF</button>
+        <button class="btn btn-ghost" id="reset-btn">Empezar de nuevo</button>
+      </div>
+
+      <div class="result-card" id="result-card">
+        <div style="font-size:1.6rem;">✅</div>
+        <p style="margin:8px 0 14px;">Tu PDF está listo.</p>
+        <button class="btn btn-primary" id="download-btn">Descargar PDF</button>
+      </div>
+
+      <p class="small-note">Funciona mejor con documentos de texto, tablas e imágenes simples. Formatos muy complejos (Word con maquetación avanzada) pueden variar ligeramente al convertir.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="section-title">
+      <h2>Más herramientas, mismo principio</h2>
+      <p>Nada se sube a ningún servidor. Todo corre con la potencia de tu propio navegador.</p>
+    </div>
+    <div class="tool-grid">
+      <a class="tool-card" href="imagenes.html">
+        <div class="emoji">🖼️</div>
+        <span class="tag">Imágenes</span>
+        <h3>Comprimir y convertir imágenes</h3>
+        <p>Reduce el peso de tus fotos o cambia entre JPG, PNG y WEBP sin perder calidad visible.</p>
+      </a>
+      <a class="tool-card" href="pdf.html">
+        <div class="emoji">📚</div>
+        <span class="tag">PDF</span>
+        <h3>Unir y dividir PDFs</h3>
+        <p>Combina varios PDF en uno solo o extrae las páginas que necesites.</p>
+      </a>
+      <a class="tool-card" href="audio.html">
+        <div class="emoji">🎵</div>
+        <span class="tag">Audio</span>
+        <h3>Extraer audio de un vídeo</h3>
+        <p>Sube un vídeo de tu disco y descarga solo el audio en MP3 o WAV.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Torino Tools — Procesamiento 100% local en tu navegador. Tus archivos nunca se suben a ningún servidor.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/word-a-pdf.js"></script>
+</body>
+</html>

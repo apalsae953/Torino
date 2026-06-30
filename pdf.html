@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unir y dividir PDFs online gratis — Torino Tools</title>
+<meta name="description" content="Combina varios PDF en uno o extrae/divide páginas, todo en tu navegador, sin límites ni subidas a servidores." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <a class="logo" href="index.html"><span class="dot"></span> Torino Tools</a>
+    <div class="nav-links">
+      <a href="index.html">Word a PDF</a>
+      <a href="imagenes.html">Imágenes</a>
+      <a href="pdf.html" class="active">PDF</a>
+      <a href="audio.html">Audio de vídeo</a>
+    </div>
+    <button class="nav-toggle" aria-label="Abrir menú">☰</button>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero container">
+    <h1>Herramientas de PDF 📚</h1>
+    <p>Une varios PDF en uno solo o extrae/divide páginas, directamente en tu navegador.</p>
+  </section>
+
+  <section class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="merge">Unir PDFs</button>
+      <button class="tab-btn" data-tab="split">Dividir / extraer páginas</button>
+    </div>
+
+    <!-- ============ MERGE ============ -->
+    <div class="tab-panel active" id="tab-merge">
+      <div class="tool-panel">
+        <div class="dropzone" id="merge-dropzone">
+          <div class="icon">📚</div>
+          <div class="main-text">Arrastra dos o más PDF aquí</div>
+          <div class="sub-text">o haz clic para seleccionarlos · se unirán en el orden en que aparecen</div>
+        </div>
+        <input type="file" id="merge-input" accept="application/pdf" multiple hidden />
+
+        <ul class="file-list" id="merge-file-list"></ul>
+
+        <div class="progress-bar" id="merge-progress-bar"><div class="fill" id="merge-progress-fill"></div></div>
+        <div class="status-text" id="merge-status-text"></div>
+
+        <div class="btn-row" id="merge-action-row" style="display:none;">
+          <button class="btn btn-primary" id="merge-btn">Unir PDFs</button>
+          <button class="btn btn-ghost" id="merge-reset-btn">Empezar de nuevo</button>
+        </div>
+
+        <div class="result-card" id="merge-result-card">
+          <div style="font-size:1.6rem;">✅</div>
+          <p style="margin:8px 0 14px;">Tu PDF unido está listo.</p>
+          <button class="btn btn-primary" id="merge-download-btn">Descargar PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SPLIT ============ -->
+    <div class="tab-panel" id="tab-split">
+      <div class="tool-panel">
+        <div class="dropzone" id="split-dropzone">
+          <div class="icon">✂️</div>
+          <div class="main-text">Arrastra un PDF aquí</div>
+          <div class="sub-text">o haz clic para seleccionarlo</div>
+        </div>
+        <input type="file" id="split-input" accept="application/pdf" hidden />
+
+        <ul class="file-list" id="split-file-list"></ul>
+
+        <div class="options-grid" id="split-options" style="display:none;">
+          <div class="option-field">
+            <label for="page-range">Páginas a extraer (ej. 1-3,5,8-10)</label>
+            <input type="text" id="page-range" placeholder="Déjalo vacío para extraer todas" />
+          </div>
+        </div>
+
+        <div class="progress-bar" id="split-progress-bar"><div class="fill" id="split-progress-fill"></div></div>
+        <div class="status-text" id="split-status-text"></div>
+
+        <div class="btn-row" id="split-action-row" style="display:none;">
+          <button class="btn btn-primary" id="extract-btn">Extraer páginas a un PDF</button>
+          <button class="btn btn-ghost" id="split-each-btn">Dividir en PDFs individuales (.zip)</button>
+          <button class="btn btn-ghost" id="split-reset-btn">Empezar de nuevo</button>
+        </div>
+
+        <div class="result-card" id="split-result-card">
+          <div style="font-size:1.6rem;">✅</div>
+          <p style="margin:8px 0 14px;" id="split-result-text">Listo.</p>
+          <button class="btn btn-primary" id="split-download-btn">Descargar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Torino Tools — Procesamiento 100% local en tu navegador. Tus archivos nunca se suben a ningún servidor.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pdf-tools.js"></script>
+</body>
+</html>
