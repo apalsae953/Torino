@@ -1,82 +1,92 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Extraer audio de un vídeo online gratis — Torino Tools</title>
-<meta name="description" content="Sube un vídeo de tu disco y descarga solo el audio en MP3 o WAV. Procesamiento 100% en tu navegador, sin subir archivos a internet." />
-<link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extraer audio de un vídeo online gratis — Torino Tools</title>
+  <meta name="description"
+    content="Sube un vídeo de tu disco y descarga solo el audio en MP3 o WAV. Procesamiento 100% en tu navegador, sin subir archivos a internet." />
+  <link rel="stylesheet" href="css/style.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8201563239519414"
+    crossorigin="anonymous"></script>
 </head>
+
 <body>
 
-<header class="site-header">
-  <nav class="nav container">
-    <a class="logo" href="index.html"><span class="dot"></span> Torino Tools</a>
-    <div class="nav-links">
-      <a href="index.html">Word a PDF</a>
-      <a href="imagenes.html">Imágenes</a>
-      <a href="pdf.html">PDF</a>
-      <a href="audio.html" class="active">Audio de vídeo</a>
-    </div>
-    <button class="nav-toggle" aria-label="Abrir menú">☰</button>
-  </nav>
-</header>
-
-<main>
-  <section class="page-hero container">
-    <h1>Extrae el audio de un vídeo 🎵</h1>
-    <p>Sube un vídeo que ya tengas en tu dispositivo y descarga solo la pista de audio, en MP3 o WAV. Todo se procesa en tu navegador.</p>
-  </section>
-
-  <section class="container">
-    <div class="tool-panel">
-      <div class="dropzone" id="dropzone">
-        <div class="icon">🎬</div>
-        <div class="main-text">Arrastra tu vídeo aquí</div>
-        <div class="sub-text">o haz clic para seleccionarlo · MP4, MOV, WEBM, MKV…</div>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="index.html"><span class="dot"></span> Torino Tools</a>
+      <div class="nav-links">
+        <a href="index.html">Word a PDF</a>
+        <a href="imagenes.html">Imágenes</a>
+        <a href="pdf.html">PDF</a>
+        <a href="audio.html" class="active">Audio de vídeo</a>
       </div>
-      <input type="file" id="file-input" accept="video/*" hidden />
+      <button class="nav-toggle" aria-label="Abrir menú">☰</button>
+    </nav>
+  </header>
 
-      <ul class="file-list" id="file-list"></ul>
+  <main>
+    <section class="page-hero container">
+      <h1>Extrae el audio de un vídeo 🎵</h1>
+      <p>Sube un vídeo que ya tengas en tu dispositivo y descarga solo la pista de audio, en MP3 o WAV. Todo se procesa
+        en tu navegador.</p>
+    </section>
 
-      <div class="options-grid" id="options-box" style="display:none;">
-        <div class="option-field">
-          <label for="format-select">Formato de audio</label>
-          <select id="format-select">
-            <option value="mp3">MP3</option>
-            <option value="wav">WAV (sin compresión)</option>
-          </select>
+    <section class="container">
+      <div class="tool-panel">
+        <div class="dropzone" id="dropzone">
+          <div class="icon">🎬</div>
+          <div class="main-text">Arrastra tu vídeo aquí</div>
+          <div class="sub-text">o haz clic para seleccionarlo · MP4, MOV, WEBM, MKV…</div>
         </div>
+        <input type="file" id="file-input" accept="video/*" hidden />
+
+        <ul class="file-list" id="file-list"></ul>
+
+        <div class="options-grid" id="options-box" style="display:none;">
+          <div class="option-field">
+            <label for="format-select">Formato de audio</label>
+            <select id="format-select">
+              <option value="mp3">MP3</option>
+              <option value="wav">WAV (sin compresión)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="progress-bar" id="progress-bar">
+          <div class="fill" id="progress-fill"></div>
+        </div>
+        <div class="status-text" id="status-text"></div>
+
+        <div class="btn-row" id="action-row" style="display:none;">
+          <button class="btn btn-primary" id="extract-btn">Extraer audio</button>
+          <button class="btn btn-ghost" id="reset-btn">Empezar de nuevo</button>
+        </div>
+
+        <div class="result-card" id="result-card">
+          <div style="font-size:1.6rem;">✅</div>
+          <p style="margin:8px 0 14px;">Tu audio está listo.</p>
+          <button class="btn btn-primary" id="download-btn">Descargar audio</button>
+        </div>
+
+        <p class="small-note">La primera vez se descarga el motor de conversión (~25 MB) en tu navegador; las siguientes
+          veces será más rápido. Vídeos muy largos o pesados pueden tardar varios minutos.</p>
       </div>
+    </section>
+  </main>
 
-      <div class="progress-bar" id="progress-bar"><div class="fill" id="progress-fill"></div></div>
-      <div class="status-text" id="status-text"></div>
-
-      <div class="btn-row" id="action-row" style="display:none;">
-        <button class="btn btn-primary" id="extract-btn">Extraer audio</button>
-        <button class="btn btn-ghost" id="reset-btn">Empezar de nuevo</button>
-      </div>
-
-      <div class="result-card" id="result-card">
-        <div style="font-size:1.6rem;">✅</div>
-        <p style="margin:8px 0 14px;">Tu audio está listo.</p>
-        <button class="btn btn-primary" id="download-btn">Descargar audio</button>
-      </div>
-
-      <p class="small-note">La primera vez se descarga el motor de conversión (~25 MB) en tu navegador; las siguientes veces será más rápido. Vídeos muy largos o pesados pueden tardar varios minutos.</p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Torino Tools — Procesamiento 100% local en tu navegador. Tus archivos nunca se suben a ningún servidor.</p>
     </div>
-  </section>
-</main>
+  </footer>
 
-<footer class="site-footer">
-  <div class="container">
-    <p>Torino Tools — Procesamiento 100% local en tu navegador. Tus archivos nunca se suben a ningún servidor.</p>
-  </div>
-</footer>
-
-<script src="vendor/ffmpeg/ffmpeg.js"></script>
-<script src="vendor/ffmpeg/ffmpeg-util.js"></script>
-<script src="js/common.js"></script>
-<script src="js/audio.js"></script>
+  <script src="vendor/ffmpeg/ffmpeg.js"></script>
+  <script src="vendor/ffmpeg/ffmpeg-util.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/audio.js"></script>
 </body>
+
 </html>
